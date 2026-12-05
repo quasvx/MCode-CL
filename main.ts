@@ -139,15 +139,17 @@ namespace CLed {
     //% times.min=1 times.defl=3
     //% ms.defl=200
     export function blinkTimes(id: number, times: number, ms: number): void {
-        if (!exists(id)) return
-        for (let i = 0; i < times; i++) {
-            turnOn(id)
-            basic.pause(ms)
-            turnOff(id)
-            basic.pause(ms)
-        }
+    if (!exists(id)) return
+    let prevPwm = pwmMap[id] || 0
+    let targetPwm = prevPwm > 0 ? prevPwm : 1023
+    for (let i = 0; i < times; i++) {
+        applyPwm(id, targetPwm)
+        basic.pause(ms)
+        applyPwm(id, 0)
+        basic.pause(ms)
     }
-
+    applyPwm(id, prevPwm)
+}
     //% group="Basic Control"
     //% blockId=cled_all_on
     //% block="turn on all lights"
