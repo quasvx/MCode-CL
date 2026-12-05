@@ -22,16 +22,31 @@ namespace CLed {
     let pinsMap: { [id: number]: AnalogPin } = {}
     let stateMap: { [id: number]: boolean } = {}
     let pwmMap: { [id: number]: number } = {}
+    let configuredIds: number[] = []
 
     function exists(id: number): boolean {
         return pinsMap[id] !== undefined
     }
 
+    function addConfiguredId(id: number): void {
+        if (configuredIds.indexOf(id) < 0) {
+            configuredIds.push(id)
+        }
+    }
+
+    function removeConfiguredId(id: number): void {
+        let idx = configuredIds.indexOf(id)
+        if (idx >= 0) {
+            configuredIds.removeAt(idx)
+        }
+    }
+
     function sortedIds(): number[] {
         let list: number[] = []
-        for (let k in pinsMap) {
-            if (pinsMap[k] !== undefined) {
-                list.push(parseInt(k))
+        for (let i = 0; i < configuredIds.length; i++) {
+            let id = configuredIds[i]
+            if (exists(id)) {
+                list.push(id)
             }
         }
         list.sort((a, b) => a - b)
@@ -56,6 +71,7 @@ namespace CLed {
     export function setLightPin(id: number, pin: AnalogPin): void {
         if (id < 1) return
         pinsMap[id] = pin
+        addConfiguredId(id)
         if (pwmMap[id] === undefined) {
             pwmMap[id] = 0
             stateMap[id] = false
@@ -85,6 +101,7 @@ namespace CLed {
         delete pinsMap[id]
         delete stateMap[id]
         delete pwmMap[id]
+        removeConfiguredId(id)
     }
 
     //% group="Setup"
