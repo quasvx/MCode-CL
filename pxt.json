@@ -1,0 +1,19 @@
+{
+    "name": "CLed",
+    "version": "1.0.0",
+    "description": "Control external LEDs with PWM voltage, brightness, light effects, Morse code, and micro:bit V2.2 features.",
+    "dependencies": {
+        "core": "*"
+    },
+    "files": [
+        "main.ts",
+        "_locales/es/CLed-strings.json"
+    ],
+    "targetVersions": {
+        "target": "7.0.51",
+        "targetId": "microbit"
+    },
+    "supportedTargets": [
+        "microbit"
+    ]
+}
